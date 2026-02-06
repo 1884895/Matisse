@@ -15,9 +15,9 @@
  */
 package com.zhihu.matisse.internal.ui.adapter;
 
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentPagerAdapter;
+import android.support.v4.app.Fragment;
+import android.support.v4.app.FragmentManager;
+import android.support.v4.app.FragmentPagerAdapter;
 import android.view.ViewGroup;
 
 import com.zhihu.matisse.internal.entity.Item;
@@ -62,7 +62,7 @@ public class PreviewPagerAdapter extends FragmentPagerAdapter {
         mItems.addAll(items);
     }
 
-    interface OnPrimaryItemSetListener {
+    public interface OnPrimaryItemSetListener {
 
         void onPrimaryItemSet(int position);
     }

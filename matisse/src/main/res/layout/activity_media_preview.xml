@@ -114,7 +114,7 @@
 
     <FrameLayout
         android:id="@+id/top_toolbar"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentRight="true"
         android:layout_margin="8dp"
@@ -123,8 +123,17 @@
         <com.zhihu.matisse.internal.ui.widget.CheckView
             android:id="@+id/check_view"
             android:layout_width="wrap_content"
+            android:layout_gravity="right|center_vertical"
             android:layout_height="wrap_content"
             android:padding="10dp"/>
+        <TextView
+            android:id="@+id/tvIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:foreground="?selectableItemBackground"
+            android:layout_gravity="center"
+            android:textColor="?attr/preview.bottomToolbar.back.textColor"
+            android:textSize="18sp"/>
     </FrameLayout>
 
 </RelativeLayout>

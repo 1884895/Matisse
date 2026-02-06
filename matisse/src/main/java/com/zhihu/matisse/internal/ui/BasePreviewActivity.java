@@ -19,10 +19,10 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
-import androidx.annotation.Nullable;
-import androidx.viewpager.widget.ViewPager;
-import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
-import androidx.appcompat.app.AppCompatActivity;
+import android.support.annotation.Nullable;
+import android.support.v4.view.ViewPager;
+import android.support.v4.view.animation.FastOutSlowInInterpolator;
+import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
@@ -58,7 +58,7 @@ public abstract class BasePreviewActivity extends AppCompatActivity implements V
     protected PreviewPagerAdapter mAdapter;
 
     protected CheckView mCheckView;
-    protected TextView mButtonBack;
+    protected TextView mButtonBack, tvIndicator;
     protected TextView mButtonApply;
     protected TextView mSize;
 
@@ -99,6 +99,7 @@ public abstract class BasePreviewActivity extends AppCompatActivity implements V
             mOriginalEnable = savedInstanceState.getBoolean(CHECK_STATE);
         }
         mButtonBack = (TextView) findViewById(R.id.button_back);
+        tvIndicator = findViewById(R.id.tvIndicator);
         mButtonApply = (TextView) findViewById(R.id.button_apply);
         mSize = (TextView) findViewById(R.id.size);
         mButtonBack.setOnClickListener(this);
@@ -106,7 +107,13 @@ public abstract class BasePreviewActivity extends AppCompatActivity implements V
 
         mPager = (ViewPager) findViewById(R.id.pager);
         mPager.addOnPageChangeListener(this);
-        mAdapter = new PreviewPagerAdapter(getSupportFragmentManager(), null);
+        mAdapter = new PreviewPagerAdapter(getSupportFragmentManager(), new PreviewPagerAdapter.OnPrimaryItemSetListener() {
+
+            @Override
+            public void onPrimaryItemSet(int position) {
+                tvIndicator.setText((position + 1) + "/" + mAdapter.getCount());
+            }
+        });
         mPager.setAdapter(mAdapter);
         mCheckView = (CheckView) findViewById(R.id.check_view);
         mCheckView.setCountable(mSpec.countable);
@@ -270,15 +277,16 @@ public abstract class BasePreviewActivity extends AppCompatActivity implements V
 
     private void updateApplyButton() {
         int selectedCount = mSelectedCollection.count();
+        String applyBtnTxt = mSpec.applyBtnTxt;
         if (selectedCount == 0) {
-            mButtonApply.setText(R.string.button_apply_default);
+            mButtonApply.setText(applyBtnTxt != null ? applyBtnTxt : getString(R.string.button_apply_default));
             mButtonApply.setEnabled(false);
         } else if (selectedCount == 1 && mSpec.singleSelectionModeEnabled()) {
-            mButtonApply.setText(R.string.button_apply_default);
+            mButtonApply.setText(applyBtnTxt != null ? applyBtnTxt : getString(R.string.button_apply_default));
             mButtonApply.setEnabled(true);
         } else {
             mButtonApply.setEnabled(true);
-            mButtonApply.setText(getString(R.string.button_apply, selectedCount));
+            mButtonApply.setText(applyBtnTxt != null ? applyBtnTxt + "(" + selectedCount + ")" : getString(R.string.button_apply, selectedCount));
         }
 
         if (mSpec.originalable) {

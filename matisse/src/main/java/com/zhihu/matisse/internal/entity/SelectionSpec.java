@@ -18,7 +18,7 @@ package com.zhihu.matisse.internal.entity;
 
 import android.content.pm.ActivityInfo;
 
-import androidx.annotation.StyleRes;
+import android.support.annotation.StyleRes;
 
 import com.zhihu.matisse.MimeType;
 import com.zhihu.matisse.R;
@@ -36,6 +36,7 @@ public final class SelectionSpec {
     public Set<MimeType> mimeTypeSet;
     public boolean mediaTypeExclusive;
     public boolean showSingleMediaType;
+    public String applyBtnTxt;
     @StyleRes
     public int themeId;
     public int orientation;
@@ -72,6 +73,7 @@ public final class SelectionSpec {
     }
 
     private void reset() {
+        applyBtnTxt = null;
         mimeTypeSet = null;
         mediaTypeExclusive = true;
         showSingleMediaType = false;
